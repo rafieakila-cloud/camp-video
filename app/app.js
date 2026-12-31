@@ -44,6 +44,32 @@
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* ---------- Konten aman: filter ketat judol / porno / dewasa ---------- */
+  const ALLOW_HOSTS = [
+    'rafieakila-cloud.github.io', 'gitlab.com',
+    'images-assets.nasa.gov', 'images.nasa.gov',
+    'videos.pexels.com', 'images.pexels.com', 'www.pexels.com',
+    'upload.wikimedia.org', 'commons.wikimedia.org',
+    'creativecommons.org', 'fonts.googleapis.com', 'fonts.gstatic.com'
+  ];
+  const BLOCK_WORDS = [
+    'judol','judi','slot','casino','kasino','togel','lotre','situs slot','maxwin',
+    'porno','xnxx','xvideos','pornhub','onlyfans','hentai','nude','naked',
+    'seks','sex','dewasa','adult','18+','erotis','erotic','bogon','bokep',
+    'violence','gore','blood','kill','murder','weapon','drug','narkoba'
+  ];
+  function hostAllowed(url) {
+    try { return ALLOW_HOSTS.includes(new URL(url).hostname.toLowerCase()); }
+    catch { return false; }
+  }
+  function isSafeItem(x) {
+    const blob = [x.title, x.caption, x.credit, x.source, x.tag, x.video, x.poster, x.page].join(' ').toLowerCase();
+    if (!hostAllowed(x.video)) return false;
+    if (x.poster && !hostAllowed(x.poster)) return false;
+    for (const w of BLOCK_WORDS) if (blob.includes(w)) return false;
+    return true;
+  }
+
   const IS_LOGGED = () => !!S.account;
   function requireLogin(msg) {
     if (IS_LOGGED()) return true;
@@ -64,7 +90,7 @@
     try {
       const r = await fetch('catalog.json', { cache: 'no-cache' });
       const j = await r.json();
-      items = (j.items || []).filter((x) => x.video && x.licenseShort);
+      items = (j.items || []).filter((x) => x.video && x.licenseShort && isSafeItem(x));
     } catch (e) {
       $('#bootSub').textContent = 'GAGAL MEMUAT ARSIP';
       console.error(e);
@@ -505,6 +531,11 @@
   }
 
   /* ---------- Sheets & nav ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="http"]');
+    if (a && !hostAllowed(a.href)) { e.preventDefault(); toast('Tautan diblokir filter keamanan Camp'); }
+  }, true);
+
   function openSheet(id) {
     $$('.short video').forEach((v) => v.pause());
     $('#' + id).hidden = false;

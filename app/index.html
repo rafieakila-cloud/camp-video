@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#10110f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Camp — arsip vidio pendek berlisensi dari NASA, Pexels, dan Wikimedia Commons. Nonton saja, atau masuk untuk menyimpan.">
+<title>CAMP — Arsip Vidio Pendek</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="boot-mark">CAMP</div>
+  <div class="boot-line"><span></span></div>
+  <div class="boot-sub" id="bootSub">MEMUAT ARSIP</div>
+</div>
+
+<div id="app" class="app" hidden>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Camp beranda">
+      <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M14 2.5 26 24H2L14 2.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><path d="M14 11.5 19.5 24H8.5L14 11.5Z" fill="currentColor"/></svg></span>
+      <span class="brand-word">CAMP</span>
+      <span class="brand-edition">/ FIELD ARCHIVE</span>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" id="btnSearch" aria-label="Cari" title="Cari">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.9"/></svg>
+      </button>
+      <button class="iconbtn" id="btnLicenses" aria-label="Lisensi" title="Lisensi & Sumber">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6.2c0 5 3.4 8.3 8 9.8 4.6-1.5 8-4.8 8-9.8V6l-8-3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <button class="acc-chip" id="btnAccount" aria-label="Akun">
+        <span class="acc-avatar" id="accAvatar">G</span>
+        <span class="acc-label" id="accLabel">MASUK</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search drawer -->
+  <div class="searchbar" id="searchBar" hidden>
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.9"/></svg>
+    <input id="searchInput" type="search" placeholder="Cari judul, sumber, lisensi, tag..." autocomplete="off">
+    <button id="searchClose" aria-label="Tutup">TUTUP</button>
+  </div>
+
+  <!-- Source filter rail -->
+  <nav class="rail" id="sourceRail" aria-label="Sumber">
+    <button class="rail-item is-active" data-source="ALL">SEMUA <span class="rail-count" id="cntAll"></span></button>
+    <button class="rail-item" data-source="NASA">NASA <span class="rail-count" id="cntNasa"></span></button>
+    <button class="rail-item" data-source="Pexels">PEXELS <span class="rail-count" id="cntPexels"></span></button>
+    <button class="rail-item" data-source="Wikimedia Commons">WIKIMEDIA <span class="rail-count" id="cntCommons"></span></button>
+    <button class="rail-item rail-saved" data-source="SAVED">TERSIMPAN <span class="rail-count" id="cntSaved"></span></button>
+  </nav>
+
+  <!-- Feed -->
+  <main class="feed" id="feed"></main>
+
+  <!-- Bottom nav -->
+  <nav class="bottomnav" aria-label="Navigasi">
+    <button class="bnav is-active" data-view="feed" id="navFeed">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>ARSIP</span>
+    </button>
+    <button class="bnav" data-view="saved" id="navSaved">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12v17l-6-4.2-6 4.2v-17Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></svg>
+      <span>SIMPANAN</span>
+    </button>
+    <button class="bnav" data-view="account" id="navAccount">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.8" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c1-4 3.8-6 7.5-6s6.5 2 7.5 6" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>AKUN</span>
+    </button>
+  </nav>
+
+  <!-- Video detail / license sheet -->
+  <div class="sheet" id="infoSheet" hidden>
+    <div class="sheet-backdrop" data-close="infoSheet"></div>
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="eyebrow" id="infoSource">SUMBER</div>
+        <button class="sheet-close" data-close="infoSheet" aria-label="Tutup">TUTUP</button>
+      </div>
+      <h2 class="sheet-title" id="infoTitle"></h2>
+      <p class="sheet-desc" id="infoDesc"></p>
+      <div class="kv">
+        <div><span>LISENSI</span><strong id="infoLicense"></strong></div>
+        <div><span>KREDIT</span><strong id="infoCredit"></strong></div>
+        <div><span>HALAMAN SUMBER</span><a id="infoPage" target="_blank" rel="noopener noreferrer"></a></div>
+      </div>
+      <div class="sheet-actions" id="infoActions"></div>
+      <p class="sheet-note" id="infoNote"></p>
+    </div>
+  </div>
+
+  <!-- Account sheet -->
+  <div class="sheet" id="accountSheet" hidden>
+    <div class="sheet-backdrop" data-close="accountSheet"></div>
+    <div class="sheet-panel account-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="eyebrow">AKUN CAMP</div>
+        <button class="sheet-close" data-close="accountSheet" aria-label="Tutup">TUTUP</button>
+      </div>
+      <div class="acchero">
+        <div class="accbadge" id="accBadge">G</div>
+        <div>
+          <div class="accname" id="accName">Tamu</div>
+          <div class="accmeta" id="accMeta">Mode nonton tanpa akun</div>
+        </div>
+      </div>
+      <div id="accGuest">
+        <p class="accintro">Nonton vidio pendek berlisensi tanpa akun. Masuk bila ingin menyimpan, menyukai, dan mengunduh vidio secara legal sesuai lisensinya.</p>
+        <div class="auth-block">
+          <div class="auth-label">GITLAB OAUTH</div>
+          <label class="field"><span>Application ID</span><input id="cfgClientId" type="text" placeholder="Masukkan Application ID GitLab" autocomplete="off"></label>
+          <label class="field"><span>Redirect URI (diisi di GitLab)</span><input id="cfgRedirect" type="text" readonly></label>
+          <label class="field"><span>Scope</span><input type="text" value="read_user" readonly></label>
+          <p class="field-hint">Daftarkan aplikasi di GitLab: <b>User settings → Applications</b>, centang <b>read_user</b>, dan tempel Redirect URI di atas. ID disimpan permanen di perangkat ini.</p>
+          <button class="btn-primary" id="btnGitlab">MASUK DENGAN GITLAB</button>
+        </div>
+        <div class="auth-divider"><span>ATAU</span></div>
+        <div class="auth-block">
+          <div class="auth-label">AKUN LOKAL</div>
+          <label class="field"><span>Nama tampilan</span><input id="localName" type="text" placeholder="Nama kamu" maxlength="32"></label>
+          <label class="field"><span>Kata sandi</span><input id="localPass" type="password" placeholder="Minimal 4 karakter"></label>
+          <div class="row-btns">
+            <button class="btn-primary" id="btnLocalLogin">BUAT / MASUK</button>
+          </div>
+          <p class="field-hint">Akun lokal tersimpan permanen di perangkat ini. Tidak ada upload, tidak ada server kami.</p>
+        </div>
+      </div>
+      <div id="accMember" hidden>
+        <label class="field"><span>Kustom nama akun</span><div class="inline-field"><input id="editDisplayName" type="text" maxlength="32"><button class="btn-mini" id="btnSaveName">SIMPAN</button></div></label>
+        <label class="field"><span>Inisial logo akun</span><div class="inline-field"><input id="editInitial" type="text" maxlength="2"><button class="btn-mini" id="btnSaveInitial">SIMPAN</button></div></label>
+        <div class="stat-row">
+          <div><b id="statLikes">0</b><span>SUKA</span></div>
+          <div><b id="statSaved">0</b><span>TERSIMPAN</span></div>
+          <div><b id="statDownloads">0</b><span>UNDUH</span></div>
+        </div>
+        <div class="saved-mini" id="savedMini"></div>
+        <button class="btn-ghost" id="btnLogout">KELUAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- License info sheet -->
+  <div class="sheet" id="licenseSheet" hidden>
+    <div class="sheet-backdrop" data-close="licenseSheet"></div>
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="eyebrow">SUMBER & LISENSI</div>
+        <button class="sheet-close" data-close="licenseSheet">TUTUP</button>
+      </div>
+      <h2 class="sheet-title">Vidio yang aman, kredit yang jelas.</h2>
+      <p class="sheet-desc">Camp tidak mengunggah vidio. Semua materi berasal dari tiga sumber terbuka dengan lisensi yang diperiksa per item, dan kredit ditampilkan pada setiap vidio.</p>
+      <div class="kv">
+        <div><span>NASA</span><strong>NASA Media Usage Guidelines — umumnya domain publik. Kredit NASA dicantumkan.</strong></div>
+        <div><span>PEXELS</span><strong>Pexels License — bebas pakai & unduh untuk penggunaan pribadi/komersial, tanpa atribusi wajib; kredit tetap kami tampilkan.</strong></div>
+        <div><span>WIKIMEDIA COMMONS</span><strong>Hanya berkas berlisensi CC BY, CC BY-SA, CC0, atau domain publik. Kredit pembuat dan versi lisensi ditampilkan.</strong></div>
+        <div><span>TANPA AKUN</span><strong>Nonton saja. Tombol unduh tidak tersedia.</strong></div>
+        <div><span>DENGAN AKUN</span><strong>Suka, simpan, dan unduh hanya untuk vidio yang mengizinkan unduh sesuai lisensinya.</strong></div>
+      </div>
+      <div class="sheet-actions">
+        <a class="btn-ghost" href="https://images.nasa.gov/docs/NASA_Media_Usage_Guidelines.pdf" target="_blank" rel="noopener noreferrer">PEDOMAN NASA</a>
+        <a class="btn-ghost" href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">LISENSI PEXELS</a>
+        <a class="btn-ghost" href="https://creativecommons.org/licenses/" target="_blank" rel="noopener noreferrer">LISENSI CC</a>
+      </div>
+      <p class="sheet-note">Camp tidak memuat ulang atau menjual konten. Tautan langsung mengarah ke CDN resmi masing-masing sumber.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

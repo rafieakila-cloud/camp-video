@@ -1,0 +1,19 @@
+{
+  "name": "Camp — Arsip Vidio Pendek",
+  "short_name": "Camp",
+  "description": "Nonton vidio pendek berlisensi dari NASA, Pexels, dan Wikimedia Commons. Tanpa upload.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait",
+  "background_color": "#10110f",
+  "theme_color": "#10110f",
+  "lang": "id",
+  "categories": ["entertainment", "education"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

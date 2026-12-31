@@ -1,0 +1,49 @@
+KEBIJAKAN PRIVASI — CAMP
+Terakhir diperbarui: 31 Desember 2026
+
+1. Ringkasan
+Camp adalah aplikasi nonton vidio pendek berlisensi terbuka. Camp TIDAK memiliki
+server konten, TIDAK mengunggah vidio, TIDAK menampilkan iklan, dan TIDAK
+menggunakan layanan analitik atau pelacakan pihak ketiga.
+
+2. Data yang disimpan di perangkat
+Semua data berikut disimpan secara lokal di penyimpanan perangkat (localStorage)
+dan tidak dikirim ke server Camp:
+- Konfigurasi GitLab OAuth: Application ID, Redirect URI, access token, profil
+  GitLab (id, username, nama, URL avatar) — hanya jika pengguna memilih masuk
+  dengan GitLab.
+- Akun lokal: nama tampilan, inisial logo (kata sandi tidak disimpan sebagai
+  teks mentah di server; tidak ada server).
+- Daftar suka, simpan, dan riwayat unduh.
+- Nama dan inisial kustom akun.
+
+Pengguna dapat menghapus data ini kapan saja melalui menu Keluar atau
+pengaturan aplikasi Android (Hapus data aplikasi).
+
+3. Akses internet
+Camp memerlukan izin INTERNET untuk memuat:
+- Katalog dan vidio dari images-assets.nasa.gov, videos.pexels.com,
+  images.pexels.com, upload.wikimedia.org
+- Halaman lisensi dari creativecommons.org, www.pexels.com, images.nasa.gov,
+  commons.wikimedia.org
+- Font dari fonts.googleapis.com, fonts.gstatic.com
+- Autentikasi GitLab OAuth dari gitlab.com (hanya saat pengguna memilih masuk)
+
+Domain lain diblokir oleh whitelist ketat baik di aplikasi web maupun WebView
+Android. Tidak ada permintaan ke domain iklan atau pelacak.
+
+4. Video dan unduhan
+Vidio diputar langsung dari CDN resmi sumber masing-masing. Fitur unduh
+mengarahkan browser/Android ke CDN resmi tersebut; Camp tidak memuat ulang,
+menyimpan, atau mendistribusikan berkas vidio. Tombol unduh hanya tersedia
+untuk pengguna yang sudah masuk dan untuk vidio yang mengizinkan unduh
+sesuai lisensinya.
+
+5. Konten
+Semua materi berasal dari NASA, Pexels, dan Wikimedia Commons dengan lisensi
+terbuka yang dicantumkan per vidio. Filter otomatis memblokir kata kunci judol,
+porno, dan konten dewasa.
+
+6. Kontak
+Kontak kebijakan privasi: camp@example.org
+Repositori publik: https://github.com/rafieakila-cloud/camp-video

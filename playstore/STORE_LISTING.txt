@@ -1,0 +1,32 @@
+CAMP — Arsip Vidio Pendek Berlisensi
+Kategori: Entertainment / Video
+Bahasa: Indonesia
+
+DESKRIPSI SINGKAT (80 karakter)
+Nonton vidio pendek berlisensi dari NASA, Pexels, Wikimedia. Tanpa upload.
+
+DESKRIPSI LENGKAP
+Camp adalah aplikasi nonton vidio pendek (short-form) tanpa fitur upload.
+Semua vidio berasal dari tiga sumber terbuka dengan lisensi yang jelas:
+
+- NASA Images API — NASA Media Usage Guidelines (domain publik)
+- Pexels — Pexels License (bebas pakai & unduh, kredit pembuat tetap ditampilkan)
+- Wikimedia Commons — hanya berkas CC BY, CC BY-SA, CC0, atau domain publik
+
+Lisensi dan kredit ditampilkan pada setiap vidio. Tidak ada iklan, tidak ada
+pelacakan, tidak ada konten buatan pengguna.
+
+MODE TAMU (tanpa akun): nonton seluruh arsip. Unduh tidak tersedia.
+DENGAN AKUN (GitLab OAuth atau akun lokal): suka, simpan, dan unduh vidio
+yang mengizinkan unduhan sesuai lisensinya. Nama tampilan dan logo akun
+bisa dikustomisasi. Halaman Simpanan hanya menampilkan vidio yang kamu simpan.
+
+Konfigurasi GitLab OAuth (Application ID, Redirect URI, token) dan data akun
+tersimpan permanen di perangkat pengguna, tidak di server Camp.
+
+FILTER KEAMANAN
+Hanya domain resmi NASA, Pexels, Wikimedia Commons, dan GitLab yang diizinkan.
+Kata kunci judol, porno, dan konten dewasa diblokir. Izin aplikasi: INTERNET saja.
+
+KEBIJAKAN PRIVASI
+https://rafieakila-cloud.github.io/camp-video/playstore/PRIVACY_POLICY.txt
